@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Password Strength Checker</title>
+
+</head>
+
+<body>
+
+    <h2>Password Strength Checker</h2>
+
+    <form method="POST">
+
+        <input type="password" name="password" required>
+
+        <button type="submit">Check</button>
+
+    </form>
+
+    {% if result %}
+
+        <p>Score: {{ result.score }}/100</p>
+
+        <p>Strength: {{ result.label }}</p>
+
+        {% if result.feedback %}
+
+            <ul>
+
+                {% for tip in result.feedback %}
+
+                    <li>{{ tip }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p>Strong password 👍</p>
+
+        {% endif %}
+
+    {% endif %}
+
+</body>
+
+</html>
